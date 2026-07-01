@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://diagram-compiler.com/schema/prompt"
+           xmlns:dc="http://diagram-compiler.com/schema/prompt"
+           elementFormDefault="qualified">
+
+  <xs:element name="diagramPrompt" type="dc:DiagramPromptType"/>
+
+  <xs:complexType name="DiagramPromptType">
+    <xs:sequence>
+      <xs:element name="meta" type="dc:MetaType" minOccurs="1" maxOccurs="1"/>
+      <xs:element name="creativity" type="dc:CreativityType" minOccurs="1" maxOccurs="1"/>
+      <xs:element name="standards" type="dc:StandardsType" minOccurs="1" maxOccurs="1"/>
+      <xs:element name="context" type="dc:ContextType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="notation" type="dc:NotationType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="userText" type="dc:UserTextType" minOccurs="1" maxOccurs="1"/>
+    </xs:sequence>
+    <xs:attribute name="version" type="xs:string" use="required" fixed="1.0"/>
+  </xs:complexType>
+
+  <xs:complexType name="MetaType">
+    <xs:sequence>
+      <xs:element name="title" type="xs:string" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="description" type="xs:string" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="tags" type="dc:TagsType" minOccurs="0" maxOccurs="1"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="CreativityType">
+    <xs:sequence>
+      <xs:element name="mode" type="dc:ModeType" minOccurs="1" maxOccurs="1"/>
+      <xs:element name="temperature" type="xs:decimal" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="allowedAugmentations" type="dc:AllowedAugmentationsType" minOccurs="0" maxOccurs="1"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="StandardsType">
+    <xs:sequence>
+      <xs:element name="targetTool" type="dc:TargetToolType" minOccurs="1" maxOccurs="1"/>
+      <xs:element name="compliance" type="dc:ComplianceType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="validation" type="dc:ValidationType" minOccurs="0" maxOccurs="1"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ContextType">
+    <xs:sequence>
+      <xs:element name="domain" type="xs:string" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="industry" type="xs:string" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="organization" type="xs:string" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="references" type="dc:ReferencesType" minOccurs="0" maxOccurs="1"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="NotationType">
+    <xs:sequence>
+      <xs:element name="style" type="xs:string" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="layout" type="dc:LayoutType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="colors" type="dc:ColorsType" minOccurs="0" maxOccurs="1"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="UserTextType">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="format" type="dc:TextFormatType" use="optional" default="plain"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <!-- Supporting types -->
+  <xs:complexType name="TagsType">
+    <xs:sequence>
+      <xs:element name="tag" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:simpleType name="ModeType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="strict"/>
+      <xs:enumeration value="creative"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="AllowedAugmentationsType">
+    <xs:sequence>
+      <xs:element name="augmentation" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:simpleType name="TargetToolType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="BPMN"/>
+      <xs:enumeration value="DRAWIO"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="ComplianceType">
+    <xs:sequence>
+      <xs:element name="standard" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ValidationType">
+    <xs:sequence>
+      <xs:element name="level" type="dc:ValidationLevelType" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="rules" type="dc:RulesType" minOccurs="0" maxOccurs="1"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ReferencesType">
+    <xs:sequence>
+      <xs:element name="reference" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="LayoutType">
+    <xs:sequence>
+      <xs:element name="grid" type="xs:boolean" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="spacing" type="xs:integer" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="orientation" type="dc:OrientationType" minOccurs="0" maxOccurs="1"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ColorsType">
+    <xs:sequence>
+      <xs:element name="primary" type="xs:string" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="secondary" type="xs:string" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="accent" type="xs:string" minOccurs="0" maxOccurs="1"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:simpleType name="TextFormatType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="plain"/>
+      <xs:enumeration value="markdown"/>
+      <xs:enumeration value="html"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ValidationLevelType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="basic"/>
+      <xs:enumeration value="strict"/>
+      <xs:enumeration value="enterprise"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="RulesType">
+    <xs:sequence>
+      <xs:element name="rule" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:simpleType name="OrientationType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="horizontal"/>
+      <xs:enumeration value="vertical"/>
+      <xs:enumeration value="auto"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+</xs:schema>

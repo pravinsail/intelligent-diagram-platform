@@ -1,0 +1,28 @@
+{
+  "fixtures": [
+    {
+      "id": "01_linear",
+      "promptFile": "01_linear.prompt.xml",
+      "expectedFile": "01_linear.expected.bpmn",
+      "mode": "strict",
+      "targetTool": "BPMN",
+      "description": "Simple linear flow: Start → Task A → End"
+    },
+    {
+      "id": "02_gateway",
+      "promptFile": "02_gateway.prompt.xml",
+      "expectedFile": "02_gateway.expected.bpmn",
+      "mode": "strict",
+      "targetTool": "BPMN",
+      "description": "Flow with gateway: Start → Decision → Task A or Task B → End"
+    },
+    {
+      "id": "03_lanes",
+      "promptFile": "03_lanes.prompt.xml",
+      "expectedFile": "03_lanes.expected.bpmn",
+      "mode": "strict",
+      "targetTool": "BPMN",
+      "description": "Multi-lane process: Pool with multiple lanes"
+    }
+  ]
+}

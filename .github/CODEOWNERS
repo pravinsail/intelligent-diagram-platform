@@ -1,0 +1,19 @@
+# Global owners
+* @diagram-compiler/team
+
+# Core packages
+/packages/core-types/ @diagram-compiler/core-team
+/packages/utils/ @diagram-compiler/core-team
+/packages/sdk-cli/ @diagram-compiler/sdk-team
+
+# Services
+/services/ @diagram-compiler/services-team
+
+# Applications
+/apps/ @diagram-compiler/apps-team
+
+# Infrastructure
+/infra/ @diagram-compiler/infra-team
+
+# Documentation
+*.md @diagram-compiler/docs-team

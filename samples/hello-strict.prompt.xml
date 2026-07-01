@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<diagramPrompt version="1.0">
+  <meta>
+    <targetTool>BPMN</targetTool>
+    <creativity mode="strict" temperature="0.0">
+      <allowAugmentation>false</allowAugmentation>
+      <allowedAugmentations/>
+    </creativity>
+    <standards>
+      <naming>
+        <taskCase>Title</taskCase>
+        <laneCase>Title</laneCase>
+        <maxLabelChars>48</maxLabelChars>
+        <idPrefix>UXP_</idPrefix>
+      </naming>
+      <layout>
+        <engine>LLM</engine>
+        <grid size="20"/>
+        <laneSpacing y="140"/>
+        <nodeDefaults w="120" h="60"/>
+        <edgeRouting>orthogonal</edgeRouting>
+      </layout>
+      <validation>
+        <enforceUniqueIds>true</enforceUniqueIds>
+        <requireDI>true</requireDI>
+      </validation>
+    </standards>
+  </meta>
+  <context>
+    <domain>Example</domain>
+    <goal>Minimal strict flow</goal>
+  </context>
+  <notation>
+    <type>BPMN</type>
+    <pools>
+      <pool name="Main" lanes="Operator"/>
+    </pools>
+    <styleHints>
+      <hint>Left-to-right</hint>
+    </styleHints>
+  </notation>
+  <userText><![CDATA[
+    Start.
+    Perform Task A.
+    End.
+  ]]></userText>
+</diagramPrompt>

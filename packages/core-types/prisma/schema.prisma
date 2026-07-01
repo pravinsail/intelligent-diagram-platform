@@ -1,0 +1,73 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("users")
+}
+
+model Project {
+  id        String   @id @default(cuid())
+  name      String
+  orgId     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("projects")
+}
+
+model Run {
+  id         String   @id @default(cuid())
+  projectId  String
+  mode       String
+  targetTool String
+  status     String
+  promptXml  String
+  usageJson  Json?
+  startedAt  DateTime @default(now())
+  finishedAt DateTime?
+
+  @@index([projectId])
+  @@map("runs")
+}
+
+model Artifact {
+  id        String   @id @default(cuid())
+  runId     String
+  kind      String
+  url       String
+  sha256    String
+  size      Int
+  createdAt DateTime @default(now())
+
+  @@index([runId])
+  @@map("artifacts")
+}
+
+model Report {
+  id          String   @id @default(cuid())
+  runId       String
+  type        String
+  summaryJson  Json?
+  url         String?
+  createdAt   DateTime @default(now())
+
+  @@index([runId])
+  @@map("reports")
+}
+
